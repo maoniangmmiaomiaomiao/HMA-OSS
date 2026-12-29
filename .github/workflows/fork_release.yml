@@ -10,9 +10,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout future
         uses: actions/checkout@v4
         with:
+          ref: future
           submodules: recursive
           fetch-depth: 0
 
@@ -47,7 +48,7 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: future-build-1
-          name: future-build-1
+          tag_name: future-build-2
+          name: future-build-2
           body: HMA-OSS future branch debug build with PackageInstaller session fix
           files: zygote/build/outputs/magisk/debug/*.zip
